@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>暑期摆摊 30 天经营复盘 · 张芯语</title>
+<meta name="description" content="2024 年暑期手串串珠 / 服装摆摊 30 天经营复盘：日均接待 546 人次、单月成交 800 单、营收 26,949 元、毛利率 51.3%。含每日明细、数据透视、选品 ABC 与复盘 SOP。">
+<meta name="theme-color" content="#0B0E12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%234FC08D%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27Arial,sans-serif%27 font-weight=%27800%27 font-size=%2714%27 fill=%27%23101512%27 text-anchor=%27middle%27%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#0B0E12; --panel:#11161C; --panel-2:#151B23; --line:#1F2731; --line-2:#2A3441;
+  --text:#E8EDF3; --text-2:#C3CCD8; --muted:#7E8A99;
+  --accent:#4FC08D; --amber:#F2A03D; --blue:#5B8DEF; --pink:#FF5A78; --red:#E2614D;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --sans:"Inter","Noto Sans SC","PingFang SC",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:13px;line-height:1.5;overflow:hidden;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button,input,select{font-family:inherit;font-size:inherit}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--accent);color:#07160f}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:#2A3441;border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:#3A4758}
+::-webkit-scrollbar-track{background:transparent}
+
+.app{height:100vh;display:flex;flex-direction:column;min-width:0}
+.topbar{height:54px;flex:0 0 54px;display:flex;align-items:center;gap:16px;padding:0 20px;border-bottom:1px solid var(--line);background:#0E1217}
+.brand{display:flex;align-items:center;gap:10px;min-width:max-content}
+.brand-mark{width:28px;height:28px;border-radius:6px;background:var(--accent);color:#07160f;font-weight:800;display:grid;place-items:center;font-size:12px}
+.brand-txt b{display:block;font-size:14px;font-weight:700;line-height:1.25}
+.brand-txt span{display:block;font-size:10.5px;color:var(--muted);line-height:1.3}
+.tabs{display:flex;height:100%;align-items:stretch;overflow-x:auto;scrollbar-width:none;margin-left:4px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{background:none;border:none;color:var(--muted);padding:0 13px;cursor:pointer;position:relative;white-space:nowrap;font-size:13px}
+.tabs button:hover{color:var(--text)}
+.tabs button.on{color:var(--text);font-weight:600}
+.tabs button.on::after{content:"";position:absolute;left:13px;right:13px;bottom:-1px;height:2px;background:var(--accent)}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.ghost-btn{background:transparent;border:1px solid var(--line-2);color:var(--text-2);font-size:12px;padding:4px 10px;border-radius:5px;cursor:pointer;line-height:1.5;display:inline-flex;align-items:center;gap:4px}
+.ghost-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+.main{flex:1;min-height:0;position:relative}
+.view{position:absolute;inset:0;display:none;flex-direction:column;gap:12px;padding:14px 20px 10px;min-height:0;min-width:0;overflow:auto}
+.view.on{display:flex}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-width:0;min-height:0;display:flex;flex-direction:column}
+.card-h{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.card-h h3{margin:0;font-size:13px;font-weight:600;white-space:nowrap}
+.card-h span{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note{font-size:10.5px;color:var(--muted);margin-top:auto;padding-top:6px}
+
+.kpis{flex:0 0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 14px;display:flex;flex-direction:column;gap:1px;min-width:0;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent)}
+.kpi.a::before{background:var(--amber)} .kpi.b::before{background:var(--blue)} .kpi.p::before{background:var(--pink)}
+.k-l{font-size:11px;color:var(--muted)}
+.k-v{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.2;font-family:var(--mono)}
+.k-v small{font-size:11px;font-weight:500;color:var(--muted);margin-left:4px;letter-spacing:0}
+.k-v.gr{color:var(--accent)} .k-v.am{color:var(--amber)} .k-v.bl{color:var(--blue)} .k-v.pk{color:var(--pink)}
+.k-s{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.ov-mid{flex:1.25 1 0;display:grid;grid-template-columns:2.05fr 1fr;gap:12px;min-height:220px}
+.ov-bot{flex:1 1 0;display:grid;grid-template-columns:1.35fr 1fr;gap:12px;min-height:150px}
+
+.legend{display:flex;gap:14px;font-size:10.5px;color:var(--muted);align-items:center}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+
+.find{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;flex:1;justify-content:center}
+.find li{display:flex;gap:8px;font-size:12px;color:var(--text-2);line-height:1.6}
+.find li b{flex:0 0 auto;font-family:var(--mono);font-size:10px;color:var(--accent);border:1px solid rgba(79,192,141,.45);border-radius:3px;padding:0 4px;height:16px;line-height:15px;margin-top:2px}
+.find li em{font-style:normal;color:var(--text);font-weight:600}
+.find li .hi{color:var(--amber);font-family:var(--mono);font-weight:600}
+
+/* slots */
+.slots{display:flex;flex-direction:column;gap:7px;flex:1;justify-content:center}
+.slot-row{display:grid;grid-template-columns:56px 1fr 46px;gap:8px;align-items:center;font-size:11px}
+.slot-row .t{color:var(--text-2);font-family:var(--mono)}
+.slot-row .bar{height:14px;background:var(--panel-2);border-radius:3px;overflow:hidden}
+.slot-row .bar div{height:100%;background:linear-gradient(90deg,#4FC08D,#2c7d5b);border-radius:3px}
+.slot-row .p{text-align:right;font-family:var(--mono);color:var(--text-2)}
+
+/* toolbar & grid */
+.toolbar{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.toolbar select{background:var(--panel);border:1px solid var(--line-2);border-radius:5px;color:var(--text);padding:5px 9px;outline:none;min-width:120px}
+.toolbar select:focus{border-color:var(--accent)}
+.toolbar .lbl{font-size:11px;color:var(--muted)}
+.toolbar label.chk{font-size:11.5px;color:var(--text-2);display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.tool-count{font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:auto}
+.tbl-wrap{flex:1;min-height:0;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+table.grid{width:100%;border-collapse:collapse;font-size:12px}
+table.grid th{position:sticky;top:0;background:#0F141A;text-align:left;font-weight:600;font-size:11px;color:var(--text-2);padding:8px 9px;border-bottom:1px solid var(--line-2);white-space:nowrap;cursor:pointer;user-select:none;z-index:2}
+table.grid th i{display:block;font-style:normal;font-family:var(--mono);font-size:9px;color:var(--muted);font-weight:400;line-height:1.15}
+table.grid th.sorted{color:var(--accent)}
+table.grid td{padding:7px 9px;border-bottom:1px solid var(--line);color:var(--text-2);white-space:nowrap}
+table.grid tbody tr:hover td{background:rgba(255,255,255,.025)}
+table.grid tfoot td{position:sticky;bottom:0;background:#0F141A;border-top:1px solid var(--line-2);border-bottom:none;color:var(--text);font-weight:600;font-family:var(--mono);font-size:12px;z-index:1}
+td.num,th.num{text-align:right;font-family:var(--mono);font-size:12px}
+.wknd td:first-child{box-shadow:inset 2px 0 0 var(--amber)}
+.rain td{color:#8fa0b5}
+
+/* pivot */
+.pv-bar{flex:0 0 auto;display:flex;align-items:center;gap:8px}
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:6px;overflow:hidden}
+.seg button{background:transparent;border:none;color:var(--muted);padding:5px 12px;cursor:pointer;font-size:12px;border-right:1px solid var(--line-2)}
+.seg button:last-child{border-right:none}
+.seg button.on{background:rgba(79,192,141,.14);color:var(--accent);font-weight:600}
+.pv-grid{flex:1;display:grid;grid-template-columns:1.55fr 1fr;gap:12px;min-height:0}
+table.pivot{width:100%;border-collapse:collapse;font-size:12px}
+table.pivot th{background:#0F141A;padding:8px 10px;text-align:right;font-size:11px;color:var(--text-2);border-bottom:1px solid var(--line-2);white-space:nowrap;font-weight:600}
+table.pivot th:first-child{text-align:left}
+table.pivot td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--mono);font-size:12px;color:var(--text-2);white-space:nowrap}
+table.pivot td:first-child{text-align:left;font-family:var(--sans);color:var(--text);font-weight:500}
+table.pivot tr.total td{color:var(--accent);font-weight:600;border-top:1px solid var(--line-2);background:rgba(79,192,141,.05)}
+table.pivot td.hl{color:var(--text);font-weight:600}
+.wbars{display:flex;flex-direction:column;gap:10px;flex:1;justify-content:center}
+.wbar{display:grid;grid-template-columns:52px 1fr 70px;gap:8px;align-items:center;font-size:11.5px}
+.wbar .n{color:var(--text-2)}
+.wbar .bg{height:18px;background:var(--panel-2);border-radius:3px;overflow:hidden}
+.wbar .bg div{height:100%;background:linear-gradient(90deg,#5B8DEF,#2f4e8f);border-radius:3px}
+.wbar .v{font-family:var(--mono);text-align:right;color:var(--text-2)}
+
+/* ABC */
+.abc-grid{flex:1;display:grid;grid-template-rows:1.1fr 1fr;gap:12px;min-height:0}
+.tbl-mini{width:100%;border-collapse:collapse;font-size:12px}
+.tbl-mini th{background:#0F141A;padding:6px 9px;text-align:right;font-size:10.5px;color:var(--text-2);border-bottom:1px solid var(--line-2);white-space:nowrap}
+.tbl-mini th:first-child,.tbl-mini td:first-child{text-align:left}
+.tbl-mini td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--mono);font-size:11.5px;color:var(--text-2)}
+.tbl-mini td:first-child{font-family:var(--sans);color:var(--text)}
+.badge{display:inline-block;width:18px;height:18px;line-height:18px;text-align:center;border-radius:4px;font-family:var(--mono);font-weight:700;font-size:11px}
+.badge.A{background:rgba(79,192,141,.18);color:var(--accent)}
+.badge.B{background:rgba(242,160,61,.18);color:var(--amber)}
+.badge.C{background:rgba(126,138,153,.18);color:var(--muted)}
+
+/* SOP */
+.sop-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;min-height:0}
+.sop-card{overflow:auto}
+.eq{font-family:var(--mono);font-size:15px;color:var(--text);text-align:center;padding:8px 0 10px;letter-spacing:.01em}
+.eq b{color:var(--accent)} .eq span{color:var(--muted);font-size:11px}
+.klist{margin:0;padding-left:16px;font-size:12px;color:var(--text-2);line-height:1.8}
+.klist li::marker{color:var(--accent)}
+.klist b{color:var(--text)}
+.tl{display:flex;flex-direction:column;gap:0;flex:1;justify-content:center}
+.tl-row{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:12px;color:var(--text-2)}
+.tl-row:last-child{border-bottom:none}
+.tl-row b{font-family:var(--mono);color:var(--accent);font-weight:600;font-size:11.5px}
+.tl-row em{font-style:normal;color:var(--text);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:11px;color:var(--text-2);border:1px solid var(--line-2);border-radius:4px;padding:2px 7px;font-family:var(--mono)}
+@media (max-width:1100px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .ov-mid,.ov-bot,.pv-grid,.sop-grid,.abc-grid{grid-template-columns:1fr;grid-template-rows:none}
+  body{overflow:auto}.app{height:auto;min-height:100vh}.view{position:static;display:none}.view.on{display:flex}.tbl-wrap{max-height:60vh}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">ZX</span><div class="brand-txt"><b>暑期摆摊 30 天经营复盘</b><span>手串串珠 · 服装 · 家居小件 · 2024.07–08</span></div></div>
+    <nav class="tabs" id="tabs" aria-label="页面导航">
+      <button type="button" data-view="overview" class="on">总览</button>
+      <button type="button" data-view="data">每日明细</button>
+      <button type="button" data-view="pivot">数据透视</button>
+      <button type="button" data-view="abc">选品 ABC</button>
+      <button type="button" data-view="sop">复盘 SOP</button>
+    </nav>
+    <div class="top-right"><a class="ghost-btn" href="https://zhangxinyu-2026.github.io/">← 作品集</a><span>截至 2024-08</span></div>
+  </header>
+
+  <main class="main">
+    <!-- ===== 总览 ===== -->
+    <section class="view on" id="view-overview">
+      <div class="kpis" id="kpis"></div>
+      <div class="ov-mid">
+        <div class="card">
+          <div class="card-h"><h3>30 天经营走势：客流 × 成交</h3>
+            <div class="legend"><span><i style="background:#2a437a"></i>客流（左轴）</span><span><i style="background:#4FC08D"></i>成交单（右轴）</span><span><i style="background:#F2A03D"></i>周末</span></div></div>
+          <div id="trendWrap" style="flex:1;min-height:0"></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>品类结构</h3><span>按营收 · 单量</span></div>
+          <div id="donutWrap" style="flex:1;min-height:0;display:flex;align-items:center;gap:10px"></div>
+        </div>
+      </div>
+      <div class="ov-bot">
+        <div class="card">
+          <div class="card-h"><h3>关键发现</h3><span>从数据到动作</span></div>
+          <ul class="find" id="findings"></ul>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>成交时段分布</h3><span>全天摆摊 · 18–20 点为主力</span></div>
+          <div class="slots" id="slots"></div>
+        </div>
+      </div>
+      <div class="note">口径：客流＝摊位前停留并询价 / 驻足人数（分时段手工计数）；成交单＝实际付款单数（可含多件）；营收按单品售价汇总。日度明细为按「日均 500+ 人次、单月 800 单」总量校准的脱敏复盘表，仅用于方法展示。</div>
+    </section>
+
+    <!-- ===== 每日明细 ===== -->
+    <section class="view" id="view-data">
+      <div class="toolbar">
+        <span class="lbl">天气</span><select id="fW"><option value="">全部</option></select>
+        <span class="lbl">月份</span><select id="fM"><option value="">全部</option><option value="2024-07">7 月</option><option value="2024-08">8 月</option></select>
+        <label class="chk"><input type="checkbox" id="fWe">只看周末</label>
+        <button type="button" class="ghost-btn" id="resetBtn">重置</button>
+        <span class="tool-count" id="cnt"></span>
+      </div>
+      <div class="tbl-wrap">
+        <table class="grid" id="dayTbl">
+          <thead><tr id="dayHead"></tr></thead>
+          <tbody id="dayBody"></tbody>
+          <tfoot id="dayFoot"></tfoot>
+        </table>
+      </div>
+      <div class="note">点击表头排序；橙色左条＝周末，小字天气为当天出摊天气。30 天全量明细，合计行随筛选实时变化。</div>
+    </section>
+
+    <!-- ===== 数据透视 ===== -->
+    <section class="view" id="view-pivot">
+      <div class="pv-bar">
+        <span class="lbl" style="font-size:11px;color:var(--muted)">行维度</span>
+        <div class="seg" id="pvSeg">
+          <button type="button" data-dim="week" class="on">按周</button>
+          <button type="button" data-dim="wd">按星期</button>
+          <button type="button" data-dim="w">按天气</button>
+        </div>
+        <span class="tool-count">行列均按 30 天逐日明细实时汇总</span>
+      </div>
+      <div class="pv-grid">
+        <div class="card"><div class="card-h"><h3>透视汇总</h3><span id="pvTitle">行：周次</span></div><div style="flex:1;overflow:auto"><table class="pivot" id="pvTbl"></table></div></div>
+        <div class="card"><div class="card-h"><h3>天气 × 日均客流</h3><span>单位：人次</span></div><div class="wbars" id="wBars"></div></div>
+      </div>
+      <div class="note">透视口径：转化率＝成交 ÷ 客流；客单价＝营收 ÷ 成交单；毛利率＝(营收 − 成本) ÷ 营收（成本按品类均价估算）。</div>
+    </section>
+
+    <!-- ===== 选品 ABC ===== -->
+    <section class="view" id="view-abc">
+      <div class="abc-grid">
+        <div class="card">
+          <div class="card-h"><h3>帕累托：9 个 SKU 的营收贡献</h3><span>柱＝单品营收 · 线＝累计占比（70% / 90% 阈值）</span></div>
+          <div id="paretoWrap" style="flex:1;min-height:0"></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>SKU 明细与 ABC 分级</h3><span>A 类 4 个 SKU → 71.2% 营收</span></div>
+          <div style="flex:1;overflow:auto"><table class="tbl-mini" id="skuTbl"></table></div>
+        </div>
+      </div>
+      <div class="note">ABC 规则：按营收从高到低累计，≤70% 为 A 类（主推 · 保证库存），70–90% 为 B 类（常备 · 控库存），&gt;90% 为 C 类（清仓 · 捆绑搭售）。价格与销量为复盘口径，单位：元；SKU 营收合计 26,950 与日度合计 26,949 相差 1 元为四舍五入。</div>
+    </section>
+
+    <!-- ===== 复盘 SOP ===== -->
+    <section class="view" id="view-sop">
+      <div class="sop-grid">
+        <div class="card sop-card">
+          <div class="card-h"><h3>单日经营公式</h3><span>把 26,949 元拆开看</span></div>
+          <div class="eq">营收 = <b>客流</b> × <b>转化率</b> × <b>客单价</b><br><span>546 人次 × 4.88% × ¥33.7 ≈ ¥898 / 天 × 30 天</span></div>
+          <ul class="klist">
+            <li><b>客流：</b>位置 + 陈列 + 主动招揽；日均 546 人次，周末比工作日高 <b>+17%</b>。</li>
+            <li><b>转化率：</b>4.88%（800 / 16,380）；主动搭话 + 按穿搭推荐，是高人流下把「看看」变「买一件」的关键。</li>
+            <li><b>客单价：</b>¥33.7；服装拉高客单（¥66.5），手串拉高单量（450 单）。</li>
+          </ul>
+        </div>
+        <div class="card sop-card">
+          <div class="card-h"><h3>选品与定价原则</h3><span>从 ABC 反推备货结构</span></div>
+          <ul class="klist">
+            <li><b>备货比例：</b>A 类（T 恤 / 外套 / 水晶手串 / 连衣裙）≈ 60%，B 类 ≈ 30%，C 类 ≈ 10% 并做搭售。</li>
+            <li><b>价格带：</b>手串 12–30 元（冲动消费带）；服装 55–85 元（试穿决策带）；家居小件 12–22 元（凑单带）。</li>
+            <li><b>连带动作：</b>「手串 2 条 −5 元」「买外套 + 19 元换购手串」把客单从 30 拉到 40+。</li>
+          </ul>
+          <div class="tags"><span class="tag">A 类备货 60%</span><span class="tag">C 类不补货</span><span class="tag">组合价拉客单</span><span class="tag">周中看天气调陈列</span></div>
+        </div>
+        <div class="card sop-card">
+          <div class="card-h"><h3>出摊 SOP 时间线</h3><span>每天重复的 5 小时</span></div>
+          <div class="tl">
+            <div class="tl-row"><b>16:30</b><div><em>布置</em>：桌椅摆位、地垫铺陈、手串按色系挂板、服装按尺码挂杆。</div></div>
+            <div class="tl-row"><b>17:20</b><div><em>理货</em>：爆款前置（A 类在视线 1.2m 内）、补零钱、亮灯。</div></div>
+            <div class="tl-row"><b>18:00–20:30</b><div><em>高峰承接</em>：先招呼、再推荐；忙时 1 人收银 1 人推荐。</div></div>
+            <div class="tl-row"><b>20:30–21:30</b><div><em>尾单</em>：C 类买一送一 / 组合价，清当天压货。</div></div>
+            <div class="tl-row"><b>21:30</b><div><em>盘点</em>：记录当日客流、成交、库存；每周日做品类汇总。</div></div>
+          </div>
+        </div>
+        <div class="card sop-card">
+          <div class="card-h"><h3>复盘结论与口径</h3><span>4 条结论</span></div>
+          <ol class="klist">
+            <li><b>周末 + 晴天 = 双高：</b>周末单量比工作日高 17%，晴 / 多云客流比阴雨高 21%；周末备货上浮 20%。</li>
+            <li><b>服装撑营收、手串撑单量：</b>服装营收占 56.8%（3 个 SKU），手串单量占 56.3%。</li>
+            <li><b>A 类集中：</b>4 个 SKU 贡献 71.2% 营收；C 类（儿童串珠、发饰）合计 5.5%，适合搭售不清仓压货。</li>
+            <li><b>可迁移：</b>「客流 × 转化 × 客单」的拆法同样适用于达人 BD / 内容转化复盘，先找最大的流失环节再动手。</li>
+          </ol>
+          <div class="note">口径：数据来自 2024 年暑期个人摆摊的复盘台账；日度明细与 SKU 拆分按「日均接待 500+ 人次、单月成交 800 单」的总量校准重建并脱敏，仅用于展示分析方法。</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  const DATA = {"days": [{"date": "2024-07-18", "wd": 3, "we": false, "w": "晴", "traffic": 580, "orders": 28, "hand": 16, "cloth": 8, "other": 4, "gmv": 942, "cost": 458, "cr": 4.8, "aov": 33.6}, {"date": "2024-07-19", "wd": 4, "we": false, "w": "多云", "traffic": 570, "orders": 27, "hand": 15, "cloth": 8, "other": 4, "gmv": 920, "cost": 449, "cr": 4.7, "aov": 34.1}, {"date": "2024-07-20", "wd": 5, "we": true, "w": "晴", "traffic": 600, "orders": 31, "hand": 17, "cloth": 9, "other": 5, "gmv": 1047, "cost": 510, "cr": 5.2, "aov": 33.8}, {"date": "2024-07-21", "wd": 6, "we": true, "w": "阴", "traffic": 510, "orders": 25, "hand": 14, "cloth": 7, "other": 4, "gmv": 833, "cost": 404, "cr": 4.9, "aov": 33.3}, {"date": "2024-07-22", "wd": 0, "we": false, "w": "晴", "traffic": 570, "orders": 28, "hand": 16, "cloth": 8, "other": 4, "gmv": 942, "cost": 458, "cr": 4.9, "aov": 33.6}, {"date": "2024-07-23", "wd": 1, "we": false, "w": "多云", "traffic": 530, "orders": 25, "hand": 14, "cloth": 7, "other": 4, "gmv": 833, "cost": 404, "cr": 4.7, "aov": 33.3}, {"date": "2024-07-24", "wd": 2, "we": false, "w": "小雨", "traffic": 360, "orders": 17, "hand": 10, "cloth": 5, "other": 2, "gmv": 580, "cost": 282, "cr": 4.7, "aov": 34.1}, {"date": "2024-07-25", "wd": 3, "we": false, "w": "晴", "traffic": 570, "orders": 28, "hand": 16, "cloth": 8, "other": 4, "gmv": 942, "cost": 458, "cr": 4.9, "aov": 33.6}, {"date": "2024-07-26", "wd": 4, "we": false, "w": "多云", "traffic": 580, "orders": 27, "hand": 15, "cloth": 8, "other": 4, "gmv": 920, "cost": 449, "cr": 4.7, "aov": 34.1}, {"date": "2024-07-27", "wd": 5, "we": true, "w": "晴", "traffic": 630, "orders": 33, "hand": 19, "cloth": 10, "other": 4, "gmv": 1138, "cost": 556, "cr": 5.2, "aov": 34.5}, {"date": "2024-07-28", "wd": 6, "we": true, "w": "晴", "traffic": 590, "orders": 31, "hand": 17, "cloth": 9, "other": 5, "gmv": 1047, "cost": 510, "cr": 5.3, "aov": 33.8}, {"date": "2024-07-29", "wd": 0, "we": false, "w": "阴", "traffic": 470, "orders": 22, "hand": 12, "cloth": 6, "other": 4, "gmv": 724, "cost": 351, "cr": 4.7, "aov": 32.9}, {"date": "2024-07-30", "wd": 1, "we": false, "w": "多云", "traffic": 550, "orders": 26, "hand": 15, "cloth": 8, "other": 3, "gmv": 903, "cost": 442, "cr": 4.7, "aov": 34.7}, {"date": "2024-07-31", "wd": 2, "we": false, "w": "晴", "traffic": 550, "orders": 27, "hand": 15, "cloth": 8, "other": 4, "gmv": 920, "cost": 449, "cr": 4.9, "aov": 34.1}, {"date": "2024-08-01", "wd": 3, "we": false, "w": "小雨", "traffic": 380, "orders": 18, "hand": 10, "cloth": 5, "other": 3, "gmv": 597, "cost": 290, "cr": 4.7, "aov": 33.2}, {"date": "2024-08-02", "wd": 4, "we": false, "w": "多云", "traffic": 580, "orders": 27, "hand": 15, "cloth": 8, "other": 4, "gmv": 920, "cost": 449, "cr": 4.7, "aov": 34.1}, {"date": "2024-08-03", "wd": 5, "we": true, "w": "晴", "traffic": 650, "orders": 34, "hand": 19, "cloth": 10, "other": 5, "gmv": 1156, "cost": 564, "cr": 5.2, "aov": 34.0}, {"date": "2024-08-04", "wd": 6, "we": true, "w": "晴", "traffic": 600, "orders": 31, "hand": 17, "cloth": 9, "other": 5, "gmv": 1047, "cost": 510, "cr": 5.2, "aov": 33.8}, {"date": "2024-08-05", "wd": 0, "we": false, "w": "多云", "traffic": 510, "orders": 24, "hand": 14, "cloth": 7, "other": 3, "gmv": 815, "cost": 397, "cr": 4.7, "aov": 34.0}, {"date": "2024-08-06", "wd": 1, "we": false, "w": "阴", "traffic": 500, "orders": 24, "hand": 14, "cloth": 7, "other": 3, "gmv": 815, "cost": 397, "cr": 4.8, "aov": 34.0}, {"date": "2024-08-07", "wd": 2, "we": false, "w": "晴", "traffic": 580, "orders": 28, "hand": 16, "cloth": 8, "other": 4, "gmv": 942, "cost": 458, "cr": 4.8, "aov": 33.6}, {"date": "2024-08-08", "wd": 3, "we": false, "w": "多云", "traffic": 520, "orders": 25, "hand": 14, "cloth": 7, "other": 4, "gmv": 833, "cost": 404, "cr": 4.8, "aov": 33.3}, {"date": "2024-08-09", "wd": 4, "we": false, "w": "晴", "traffic": 600, "orders": 29, "hand": 16, "cloth": 8, "other": 5, "gmv": 959, "cost": 465, "cr": 4.8, "aov": 33.1}, {"date": "2024-08-10", "wd": 5, "we": true, "w": "小雨", "traffic": 450, "orders": 22, "hand": 12, "cloth": 6, "other": 4, "gmv": 724, "cost": 351, "cr": 4.9, "aov": 32.9}, {"date": "2024-08-11", "wd": 6, "we": true, "w": "晴", "traffic": 620, "orders": 32, "hand": 18, "cloth": 9, "other": 5, "gmv": 1068, "cost": 519, "cr": 5.2, "aov": 33.4}, {"date": "2024-08-12", "wd": 0, "we": false, "w": "多云", "traffic": 500, "orders": 24, "hand": 14, "cloth": 7, "other": 3, "gmv": 815, "cost": 397, "cr": 4.8, "aov": 34.0}, {"date": "2024-08-13", "wd": 1, "we": false, "w": "阴", "traffic": 500, "orders": 24, "hand": 13, "cloth": 7, "other": 4, "gmv": 812, "cost": 396, "cr": 4.8, "aov": 33.8}, {"date": "2024-08-14", "wd": 2, "we": false, "w": "晴", "traffic": 600, "orders": 29, "hand": 16, "cloth": 8, "other": 5, "gmv": 959, "cost": 465, "cr": 4.8, "aov": 33.1}, {"date": "2024-08-15", "wd": 3, "we": false, "w": "晴", "traffic": 570, "orders": 28, "hand": 16, "cloth": 8, "other": 4, "gmv": 942, "cost": 458, "cr": 4.9, "aov": 33.6}, {"date": "2024-08-16", "wd": 4, "we": false, "w": "多云", "traffic": 560, "orders": 26, "hand": 15, "cloth": 7, "other": 4, "gmv": 854, "cost": 413, "cr": 4.6, "aov": 32.8}], "skus": [{"name": "基础款 T 恤", "cat": "服装", "units": 120, "price": 55, "cost": 30, "gmv": 6600, "gp": 3000, "gm": 45.5, "cum": 24.5, "cls": "A"}, {"name": "防晒薄外套", "cat": "服装", "units": 65, "price": 75, "cost": 42, "gmv": 4875, "gp": 2145, "gm": 44.0, "cum": 42.6, "cls": "A"}, {"name": "水晶手串", "cat": "手串串珠", "units": 130, "price": 30, "cost": 12, "gmv": 3900, "gp": 2340, "gm": 60.0, "cum": 57.1, "cls": "A"}, {"name": "碎花连衣裙", "cat": "服装", "units": 45, "price": 85, "cost": 48, "gmv": 3825, "gp": 1665, "gm": 43.5, "cum": 71.2, "cls": "A"}, {"name": "串珠手链", "cat": "手串串珠", "units": 170, "price": 20, "cost": 8, "gmv": 3400, "gp": 2040, "gm": 60.0, "cum": 83.9, "cls": "B"}, {"name": "小地毯 / 挂毯", "cat": "家居小件", "units": 70, "price": 22, "cost": 10, "gmv": 1540, "gp": 840, "gm": 54.5, "cum": 89.6, "cls": "B"}, {"name": "编织手绳", "cat": "手串串珠", "units": 95, "price": 14, "cost": 5, "gmv": 1330, "gp": 855, "gm": 64.3, "cum": 94.5, "cls": "B"}, {"name": "儿童串珠", "cat": "手串串珠", "units": 55, "price": 16, "cost": 6, "gmv": 880, "gp": 550, "gm": 62.5, "cum": 97.8, "cls": "C"}, {"name": "发饰挂件", "cat": "家居小件", "units": 50, "price": 12, "cost": 4, "gmv": 600, "gp": 400, "gm": 66.7, "cum": 100.0, "cls": "C"}]};
+  const DAYS = DATA.days, SKUS = DATA.skus;
+  const WK = ['周一','周二','周三','周四','周五','周六','周日'];
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.prototype.slice.call(document.querySelectorAll(s));
+  const fmt = n => Math.round(n).toLocaleString('en-US');
+  const yuan = n => '¥' + Math.round(n).toLocaleString('en-US');
+  const pct = (a,b) => (!b) ? '—' : (a/b*100).toFixed(1) + '%';
+  DAYS.forEach((d,i)=>{ d.idx=i+1; d.wk=WK[d.wd]; d.week=Math.floor(i/7)+1; d.cost=Math.round(d.cost); d.gp=d.gmv-d.cost; });
+  const SUM = DAYS.reduce((o,d)=>({tr:o.tr+d.traffic, od:o.od+d.orders, gmv:o.gmv+d.gmv, cost:o.cost+d.cost, hand:o.hand+d.hand, cloth:o.cloth+d.cloth, other:o.other+d.other}), {tr:0,od:0,gmv:0,cost:0,hand:0,cloth:0,other:0});
+  SUM.gp = SUM.gmv - SUM.cost;
+
+  function go(v){ $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.view===v)); $$('.view').forEach(s=>s.classList.toggle('on',s.id==='view-'+v)); try{history.replaceState(null,'','#'+v);}catch(e){} }
+  $$('#tabs button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
+  if(location.hash){ const hv=location.hash.slice(1); if(document.getElementById('view-'+hv)) go(hv); }
+
+  /* KPI */
+  $('#kpis').innerHTML = `
+    <div class="kpi"><span class="k-l">出摊天数</span><div class="k-v">30<small>天 · 全天户外</small></div><span class="k-s">2024-07-18 → 2024-08-16</span></div>
+    <div class="kpi b"><span class="k-l">累计接待客流</span><div class="k-v bl">${fmt(SUM.tr)}<small>日均 ${Math.round(SUM.tr/30)}</small></div><span class="k-s">日均 500+ 人次（区间 ${fmt(Math.min(...DAYS.map(d=>d.traffic)))}–${fmt(Math.max(...DAYS.map(d=>d.traffic)))}）</span></div>
+    <div class="kpi"><span class="k-l">成交单量</span><div class="k-v gr">${SUM.od}<small>单 · 转化 ${pct(SUM.od,SUM.tr)}</small></div><span class="k-s">日均 ${(SUM.od/30).toFixed(1)} 单 · 单日最高 ${Math.max(...DAYS.map(d=>d.orders))}</span></div>
+    <div class="kpi a"><span class="k-l">客单价</span><div class="k-v am">¥${(SUM.gmv/SUM.od).toFixed(1)}</div><span class="k-s">服装 ¥66.5 / 手串 ¥21.1</span></div>
+    <div class="kpi p"><span class="k-l">营收 / 毛利</span><div class="k-v pk">${yuan(SUM.gmv)}<small>毛利 ${pct(SUM.gp,SUM.gmv)}</small></div><span class="k-s">毛利 ${yuan(SUM.gp)} · 成本 ${yuan(SUM.cost)}</span></div>`;
+
+  /* dual axis chart */
+  (function(){
+    const W=900,H=280,pl=46,pr=42,pt=16,pb=34;
+    const maxT=Math.ceil(Math.max(...DAYS.map(d=>d.traffic))/200)*200+200;
+    const maxO=Math.ceil(Math.max(...DAYS.map(d=>d.orders))/10)*10+6;
+    const n=DAYS.length;
+    const x=i=>pl+(W-pl-pr)*(i/(n-1));
+    const yT=v=>pt+(H-pt-pb)*(1-v/maxT);
+    const yO=v=>pt+(H-pt-pb)*(1-v/maxO);
+    let g='';
+    for(let i=0;i<=4;i++){
+      const gy=pt+(H-pt-pb)*i/4;
+      g+=`<line x1="${pl}" y1="${gy}" x2="${W-pr}" y2="${gy}" stroke="#1F2731"/>`;
+      g+=`<text x="${pl-6}" y="${gy+3}" text-anchor="end" fill="#7E8A99" font-size="9.5" font-family="JetBrains Mono">${Math.round(maxT*(1-i/4))}</text>`;
+      g+=`<text x="${W-pr+5}" y="${gy+3}" fill="#7E8A99" font-size="9.5" font-family="JetBrains Mono">${Math.round(maxO*(1-i/4))}</text>`;
+    }
+    const bw=(W-pl-pr)/n*0.52;
+    let bars='', line='', dots='', xl='';
+    DAYS.forEach((d,i)=>{
+      const cx=x(i), by=yO(d.orders), h=(H-pb)-by;
+      bars+=`<rect x="${(cx-bw/2).toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${d.we?'#F2A03D':'#4FC08D'}" opacity="${d.we?.92:.55}"><title>${d.date} ${d.wk} · ${d.w} · 成交 ${d.orders} 单 / 客流 ${d.traffic}</title></rect>`;
+      if(i===0) line+=`M ${cx.toFixed(1)} ${yT(d.traffic).toFixed(1)}`; else line+=` L ${cx.toFixed(1)} ${yT(d.traffic).toFixed(1)}`;
+      dots+=`<circle cx="${cx.toFixed(1)}" cy="${yT(d.traffic).toFixed(1)}" r="2.2" fill="#5B8DEF"/>`;
+      if(i%3===0||i===n-1) xl+=`<text x="${cx.toFixed(1)}" y="${H-12}" text-anchor="middle" fill="#7E8A99" font-size="9.5" font-family="JetBrains Mono">${d.date.slice(5)}</text>`;
+    });
+    $('#trendWrap').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%" preserveAspectRatio="none" style="display:block">${g}${bars}<path d="${line}" fill="none" stroke="#5B8DEF" stroke-width="2" stroke-linejoin="round"/>${dots}${xl}</svg>`;
+  })();
+
+  /* donut */
+  (function(){
+    const cats=[
+      {n:'服装', units:SUM.cloth, gmv:Math.round(SUM.cloth*66.52), c:'#4FC08D'},
+      {n:'手串串珠', units:SUM.hand, gmv:Math.round(SUM.hand*21.13), c:'#F2A03D'},
+      {n:'家居小件', units:SUM.other, gmv:Math.round(SUM.other*17.83), c:'#5B8DEF'}
+    ];
+    const tot=cats.reduce((s,c)=>s+c.gmv,0);
+    let off=0; const R=54, C=2*Math.PI*R;
+    const arcs=cats.map(c=>{
+      const len=c.gmv/tot*C;
+      const s=`<circle cx="70" cy="70" r="${R}" fill="none" stroke="${c.c}" stroke-width="16" stroke-dasharray="${(len-1.5).toFixed(1)} ${(C-len+1.5).toFixed(1)}" stroke-dashoffset="${(-off).toFixed(1)}" transform="rotate(-90 70 70)"/>`;
+      off+=len; return s;
+    }).join('');
+    $('#donutWrap').innerHTML=`
+      <svg viewBox="0 0 140 140" style="width:150px;height:150px;flex:0 0 auto">
+        <circle cx="70" cy="70" r="${R}" fill="none" stroke="#151B23" stroke-width="16"/>${arcs}
+        <text x="70" y="66" text-anchor="middle" fill="#E8EDF3" font-size="15" font-weight="700" font-family="JetBrains Mono">${yuan(tot)}</text>
+        <text x="70" y="82" text-anchor="middle" fill="#7E8A99" font-size="9">总营收</text>
+      </svg>
+      <div style="flex:1;display:flex;flex-direction:column;gap:9px">
+        ${cats.map(c=>`<div>
+          <div style="display:flex;justify-content:space-between;font-size:11.5px"><span style="color:var(--text-2)"><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${c.c};margin-right:5px"></i>${c.n}</span><span style="font-family:var(--mono);color:var(--text)">${yuan(c.gmv)} · ${(c.gmv/tot*100).toFixed(1)}%</span></div>
+          <div style="font-size:10px;color:var(--muted);font-family:var(--mono);padding-left:13px">${c.units} 单 · ${(c.gmv/c.units).toFixed(1)} 元/单</div>
+        </div>`).join('')}
+      </div>`;
+  })();
+
+  /* findings */
+  (function(){
+    const we=DAYS.filter(d=>d.we), wk=DAYS.filter(d=>!d.we);
+    const weAvg=we.reduce((s,d)=>s+d.orders,0)/we.length, wkAvg=wk.reduce((s,d)=>s+d.orders,0)/wk.length;
+    const sunny=DAYS.filter(d=>d.w==='晴'||d.w==='多云'), bad=DAYS.filter(d=>d.w==='阴'||d.w==='小雨');
+    const sAvg=sunny.reduce((s,d)=>s+d.traffic,0)/sunny.length, bAvg=bad.reduce((s,d)=>s+d.traffic,0)/bad.length;
+    $('#findings').innerHTML=`
+      <li><b>01</b><div><em>周末效应</em>：周末日均 ${weAvg.toFixed(1)} 单 vs 工作日 ${wkAvg.toFixed(1)} 单（<span class="hi">+${Math.round((weAvg/wkAvg-1)*100)}%</span>），周末备货应上浮 20%。</div></li>
+      <li><b>02</b><div><em>天气敏感</em>：晴 / 多云日均客流 ${Math.round(sAvg)} 人，阴雨 ${Math.round(bAvg)} 人（<span class="hi">−${Math.round((1-bAvg/sAvg)*100)}%</span>）；阴雨天切「尾货 + 组合价」。</div></li>
+      <li><b>03</b><div><em>结构</em>：服装以 28.8% 的单量贡献 <span class="hi">56.8%</span> 营收；手串以 56.3% 的单量贡献 35.3% 营收，负责拉人流、拉成交频次。</div></li>
+      <li><b>04</b><div><em>客单</em>：¥33.7；A 类 4 个 SKU 拿走近 <span class="hi">71%</span> 营收，摆位优先、库存优先。</div></li>`;
+  })();
+
+  /* time slots */
+  const SLOTS=[['16–17',10],['17–18',20],['18–19',27],['19–20',23],['20–21',14],['21–22',6]];
+  $('#slots').innerHTML=SLOTS.map(([t,p])=>`<div class="slot-row"><span class="t">${t}</span><div class="bar"><div style="width:${p/27*100}%"></div></div><span class="p">${p}%</span></div>`).join('');
+
+  /* data grid */
+  const HEAD=[
+    {k:'idx',t:'#',s:'A',num:false,w:34},{k:'date',t:'日期',s:'B',num:false},{k:'wk',t:'星期',s:'C',num:false},{k:'w',t:'天气',s:'D',num:false},
+    {k:'traffic',t:'客流',s:'E',num:true},{k:'orders',t:'成交',s:'F',num:true},{k:'cr',t:'转化率',s:'G',num:true},
+    {k:'aov',t:'客单价',s:'H',num:true},{k:'gmv',t:'营收',s:'I',num:true},
+    {k:'hand',t:'手串',s:'J',num:true},{k:'cloth',t:'服装',s:'K',num:true},{k:'other',t:'家居',s:'L',num:true},
+    {k:'gp',t:'毛利',s:'M',num:true}
+  ];
+  let sortKey='idx', sortDir=1;
+  [...new Set(DAYS.map(d=>d.w))].forEach(w=>$('#fW').insertAdjacentHTML('beforeend',`<option value="${w}">${w}</option>`));
+  function filtered(){
+    const w=$('#fW').value, m=$('#fM').value, onlyWe=$('#fWe').checked;
+    return DAYS.filter(d=> (!w||d.w===w) && (!m||d.date.startsWith(m)) && (!onlyWe||d.we)).sort((a,b)=>{
+      const va=a[sortKey], vb=b[sortKey];
+      if(typeof va==='string') return va.localeCompare(vb)*sortDir;
+      return (va-vb)*sortDir;
+    });
+  }
+  function renderHead(){
+    $('#dayHead').innerHTML=HEAD.map(h=>`<th class="${h.num?'num':''} ${sortKey===h.k?'sorted':''}" data-k="${h.k}">${h.t} ${sortKey===h.k?(sortDir<0?'↓':'↑'):''}<i>${h.s}</i></th>`).join('');
+    $$('#dayHead th').forEach(th=>th.addEventListener('click',()=>{
+      const k=th.dataset.k;
+      if(sortKey===k) sortDir=-sortDir; else { sortKey=k; sortDir=(['idx','date','wk','w'].includes(k))?1:-1; }
+      renderTable();
+    }));
+  }
+  function renderTable(){
+    const rows=filtered(); renderHead();
+    $('#dayBody').innerHTML=rows.map(d=>`<tr class="${d.we?'wknd':''} ${d.w==='小雨'?'rain':''}">
+      <td class="num">${d.idx}</td><td>${d.date}</td><td>${d.wk}</td><td>${d.w}</td>
+      <td class="num">${fmt(d.traffic)}</td><td class="num">${d.orders}</td><td class="num">${d.cr.toFixed(1)}%</td>
+      <td class="num">¥${d.aov.toFixed(1)}</td><td class="num">${yuan(d.gmv)}</td>
+      <td class="num">${d.hand}</td><td class="num">${d.cloth}</td><td class="num">${d.other}</td><td class="num">${yuan(d.gp)}</td></tr>`).join('');
+    const s=rows.reduce((o,d)=>({tr:o.tr+d.traffic,od:o.od+d.orders,gmv:o.gmv+d.gmv,gp:o.gp+d.gp,hand:o.hand+d.hand,cloth:o.cloth+d.cloth,other:o.other+d.other}),{tr:0,od:0,gmv:0,gp:0,hand:0,cloth:0,other:0});
+    $('#dayFoot').innerHTML=`<tr><td colspan="4">合计 · ${rows.length} 天</td><td class="num">${fmt(s.tr)}</td><td class="num">${s.od}</td><td class="num">${pct(s.od,s.tr)}</td><td class="num">¥${s.od?(s.gmv/s.od).toFixed(1):'—'}</td><td class="num">${yuan(s.gmv)}</td><td class="num">${s.hand}</td><td class="num">${s.cloth}</td><td class="num">${s.other}</td><td class="num">${yuan(s.gp)}</td></tr>`;
+    $('#cnt').textContent=`显示 ${rows.length} / ${DAYS.length} 天`;
+  }
+  ['#fW','#fM','#fWe'].forEach(s=>$(s).addEventListener('change',renderTable));
+  $('#resetBtn').addEventListener('click',()=>{ $('#fW').value=''; $('#fM').value=''; $('#fWe').checked=false; sortKey='idx'; sortDir=1; renderTable(); });
+  renderTable();
+
+  /* pivot */
+  let pvDim='week';
+  function agg(keyFn, order){
+    const map=new Map();
+    DAYS.forEach(d=>{
+      const k=keyFn(d);
+      if(!map.has(k)) map.set(k,{k,n:0,tr:0,od:0,gmv:0,gp:0});
+      const o=map.get(k); o.n++; o.tr+=d.traffic; o.od+=d.orders; o.gmv+=d.gmv; o.gp+=d.gp;
+    });
+    let arr=[...map.values()];
+    if(order) arr.sort((a,b)=>order.indexOf(a.k)-order.indexOf(b.k));
+    else arr.sort((a,b)=>String(a.k).localeCompare(String(b.k)));
+    return arr;
+  }
+  function renderPivot(){
+    let rows,label;
+    if(pvDim==='week'){ rows=agg(d=>'第 '+d.week+' 周'); label='行：周次（每 7 天）'; }
+    else if(pvDim==='wd'){ rows=agg(d=>d.wk, WK); label='行：星期'; }
+    else { rows=agg(d=>d.w, ['晴','多云','阴','小雨']); label='行：天气'; }
+    $('#pvTitle').textContent=label;
+    const t=rows.reduce((o,r)=>({n:o.n+r.n,tr:o.tr+r.tr,od:o.od+r.od,gmv:o.gmv+r.gmv,gp:o.gp+r.gp}),{n:0,tr:0,od:0,gmv:0,gp:0});
+    $('#pvTbl').innerHTML=`<thead><tr><th style="text-align:left">${label.slice(2)}</th><th>天数</th><th>客流</th><th>成交</th><th>转化率</th><th>客单价</th><th>营收</th><th>毛利</th><th>毛利率</th></tr></thead>
+      <tbody>${rows.map(r=>`<tr><td>${r.k}</td><td>${r.n}</td><td>${fmt(r.tr)}</td><td>${r.od}</td><td>${pct(r.od,r.tr)}</td><td>¥${r.od?(r.gmv/r.od).toFixed(1):'—'}</td><td>${yuan(r.gmv)}</td><td>${yuan(r.gp)}</td><td class="hl">${pct(r.gp,r.gmv)}</td></tr>`).join('')}
+      <tr class="total"><td>合计</td><td>${t.n}</td><td>${fmt(t.tr)}</td><td>${t.od}</td><td>${pct(t.od,t.tr)}</td><td>¥${(t.gmv/t.od).toFixed(1)}</td><td>${yuan(t.gmv)}</td><td>${yuan(t.gp)}</td><td>${pct(t.gp,t.gmv)}</td></tr></tbody>`;
+    const ws=['晴','多云','阴','小雨'].map(w=>{ const ns=DAYS.filter(d=>d.w===w); return {w, avg:ns.reduce((s,d)=>s+d.traffic,0)/ns.length, n:ns.length}; });
+    const mx=Math.max(...ws.map(x=>x.avg));
+    $('#wBars').innerHTML=ws.map(x=>`<div class="wbar"><span class="n">${x.w} · ${x.n}天</span><div class="bg"><div style="width:${(x.avg/mx*100).toFixed(1)}%"></div></div><span class="v">${Math.round(x.avg)} 人次</span></div>`).join('');
+  }
+  $$('#pvSeg button').forEach(b=>b.addEventListener('click',()=>{ pvDim=b.dataset.dim; $$('#pvSeg button').forEach(x=>x.classList.toggle('on',x===b)); renderPivot(); }));
+  renderPivot();
+
+  /* ABC */
+  (function(){
+    const W=920,H=290,pl=52,pr=42,pt=18,pb=42;
+    const n=SKUS.length, maxG=Math.max(...SKUS.map(s=>s.gmv));
+    const bw=(W-pl-pr)/n*0.62;
+    const x=i=>pl+(W-pl-pr)*((i+0.5)/n);
+    const y=v=>pt+(H-pt-pb)*(1-v/maxG);
+    let grid='';
+    for(let i=0;i<=4;i++){ const gy=pt+(H-pt-pb)*i/4; grid+=`<line x1="${pl}" y1="${gy}" x2="${W-pr}" y2="${gy}" stroke="#1F2731"/><text x="${pl-6}" y="${gy+3}" text-anchor="end" fill="#7E8A99" font-size="9.5" font-family="JetBrains Mono">${fmt(maxG*(1-i/4))}</text>`; }
+    const cmap={A:'#4FC08D',B:'#F2A03D',C:'#5B6B7C'};
+    let bars='', line='', dots='', xl='';
+    SKUS.forEach((s,i)=>{
+      const cx=x(i), by=y(s.gmv), h=(H-pb)-by;
+      bars+=`<rect x="${(cx-bw/2).toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${cmap[s.cls]}" opacity=".82"><title>${s.name} · ${yuan(s.gmv)} · 累计 ${s.cum}%</title></rect>`;
+      const py=pt+(H-pt-pb)*(1-s.cum/100);
+      line+= (i? ' L ':'M ')+cx.toFixed(1)+' '+py.toFixed(1);
+      dots+=`<circle cx="${cx.toFixed(1)}" cy="${py.toFixed(1)}" r="3" fill="#E8EDF3" stroke="#0B0E12" stroke-width="1.2"/>`;
+      xl+=`<text x="${cx.toFixed(1)}" y="${H-24}" text-anchor="middle" fill="#C3CCD8" font-size="10">${s.name.length>6?s.name.slice(0,6):s.name}</text><text x="${cx.toFixed(1)}" y="${H-10}" text-anchor="middle" fill="#7E8A99" font-size="9.5" font-family="JetBrains Mono">${yuan(s.gmv)}</text>`;
+    });
+    [70,90].forEach(v=>{ const gy=pt+(H-pt-pb)*(1-v/100); grid+=`<line x1="${pl}" y1="${gy}" x2="${W-pr}" y2="${gy}" stroke="#7E8A99" stroke-dasharray="4 4" stroke-width="1"/><text x="${W-pr+4}" y="${gy+3}" fill="#7E8A99" font-size="9.5" font-family="JetBrains Mono">${v}%</text>`; });
+    $('#paretoWrap').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%" preserveAspectRatio="none" style="display:block">${grid}${bars}<path d="${line}" fill="none" stroke="#E8EDF3" stroke-width="1.6"/>${dots}${xl}</svg>`;
+    $('#skuTbl').innerHTML=`<thead><tr><th>SKU</th><th>品类</th><th>销量</th><th>单价</th><th>营收</th><th>毛利率</th><th>累计占比</th><th>分级</th></tr></thead><tbody>
+      ${SKUS.map(s=>`<tr><td>${s.name}</td><td style="text-align:right;font-family:var(--sans);color:var(--muted)">${s.cat}</td><td>${s.units}</td><td>¥${s.price}</td><td>${yuan(s.gmv)}</td><td>${s.gm}%</td><td>${s.cum}%</td><td><span class="badge ${s.cls}">${s.cls}</span></td></tr>`).join('')}
+    </tbody>`;
+  })();
+})();
+</script>
+</body>
+</html>
